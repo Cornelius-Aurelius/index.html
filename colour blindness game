@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colour Blind Football Games</title>
+  <style>
+    :root {
+      --bg: #08130f;
+      --bg2: #10251b;
+      --card: rgba(255, 255, 255, 0.08);
+      --card2: rgba(255, 255, 255, 0.12);
+      --text: #f5fff8;
+      --muted: #c6d9ce;
+      --line: rgba(255, 255, 255, 0.18);
+      --accent: #f7f06d;
+      --accent2: #65f0a5;
+      --danger: #ff857d;
+      --good: #8fffc1;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      --radius: 24px;
+      --pitchA: #126338;
+      --pitchB: #0d4b2b;
+      --kit: #d55244;
+      --ink: #06100c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(101, 240, 165, 0.18), transparent 34rem),
+        radial-gradient(circle at top right, rgba(247, 240, 109, 0.13), transparent 30rem),
+        linear-gradient(135deg, var(--bg), #030604 70%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    button,
+    select,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible {
+      outline: 4px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 28px 0 40px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 22px;
+      align-items: stretch;
+      margin-bottom: 22px;
+    }
+
+    .hero-main,
+    .hero-side,
+    .panel,
+    .stat,
+    .tip-card,
+    .disclaimer {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.105), rgba(255, 255, 255, 0.055));
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-main {
+      padding: clamp(22px, 4vw, 42px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-main::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      right: -90px;
+      top: -90px;
+      border-radius: 999px;
+      border: 24px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .kicker {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(247, 240, 109, 0.13);
+      color: var(--accent);
+      border: 1px solid rgba(247, 240, 109, 0.28);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+    }
+
+    h1 {
+      margin: 18px 0 10px;
+      font-size: clamp(2.2rem, 6vw, 5.2rem);
+      line-height: 0.92;
+      letter-spacing: -0.08em;
+      max-width: 820px;
+    }
+
+    .hero-message {
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      color: var(--muted);
+      max-width: 780px;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .campaign-line {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-left: 6px solid var(--accent);
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 18px;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .hero-side {
+      padding: 22px;
+      display: grid;
+      align-content: center;
+      gap: 16px;
+    }
+
+    .mini-ball {
+      width: 90px;
+      height: 90px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at center, transparent 0 25px, rgba(0, 0, 0, 0.55) 26px 30px, transparent 31px),
+        conic-gradient(from 18deg, #f7f7f7, #cfcfcf, #f7f7f7, #bcbcbc, #f7f7f7);
+      box-shadow: inset -12px -14px 0 rgba(0, 0, 0, 0.13), 0 16px 40px rgba(0, 0, 0, 0.25);
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .mini-ball::before,
+    .mini-ball::after {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 4px solid #111;
+      transform: rotate(28deg);
+      clip-path: polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%);
+    }
+
+    .mini-ball::after {
+      transform: rotate(-28deg) scale(0.72);
+      opacity: 0.75;
+    }
+
+    .hero-side strong {
+      display: block;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      text-align: center;
+    }
+
+    .hero-side p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .control-card {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.075);
+      border-radius: 20px;
+      padding: 14px;
+    }
+
+    .control-card label {
+      display: block;
+      color: var(--accent);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    select,
+    .toggle-wrap {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 12px;
+      background: rgba(0, 0, 0, 0.24);
+      color: var(--text);
+    }
+
+    select option {
+      color: #111;
+    }
+
+    .toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+    }
+
+    .toggle-wrap input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--accent);
+    }
+
+    .game-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      padding: 18px;
+    }
+
+    .game-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .mode-copy h2 {
+      margin: 0;
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      letter-spacing: -0.03em;
+    }
+
+    .mode-copy p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-weight: 900;
+      color: #05120c;
+      background: var(--accent);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.24);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .btn.secondary {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat {
+      padding: 12px;
+      box-shadow: none;
+      border-radius: 18px;
+      min-height: 76px;
+    }
+
+    .stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 900;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .stat strong {
+      font-size: clamp(1.25rem, 2.5vw, 1.8rem);
+      letter-spacing: -0.04em;
+    }
+
+    .timer-wrap {
+      border: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.22);
+      border-radius: 999px;
+      height: 18px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .timer-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--good), var(--accent));
+      border-radius: inherit;
+      transition: width 0.1s linear;
+    }
+
+    .objective {
+      border: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.2);
+      padding: 14px 16px;
+      border-radius: 18px;
+      margin-bottom: 12px;
+    }
+
+    .objective strong {
+      display: block;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      font-size: 0.78rem;
+      margin-bottom: 5px;
+    }
+
+    .objective p {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.42;
+    }
+
+    .pitch {
+      min-height: 520px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      border: 4px solid rgba(255, 255, 255, 0.75);
+      background:
+        linear-gradient(90deg, transparent 49.5%, rgba(255, 255, 255, 0.5) 49.5% 50.5%, transparent 50.5%),
+        radial-gradient(circle at center, transparent 0 74px, rgba(255, 255, 255, 0.5) 75px 78px, transparent 79px),
+        repeating-linear-gradient(90deg, var(--pitchA) 0 12.5%, var(--pitchB) 12.5% 25%);
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.2), var(--shadow);
+      isolation: isolate;
+    }
+
+    .pitch::before,
+    .pitch::after {
+      content: "";
+      position: absolute;
+      top: 28%;
+      width: 18%;
+      height: 44%;
+      border: 3px solid rgba(255, 255, 255, 0.5);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .pitch::before {
+      left: -3px;
+      border-left: 0;
+      border-radius: 0 18px 18px 0;
+    }
+
+    .pitch::after {
+      right: -3px;
+      border-right: 0;
+      border-radius: 18px 0 0 18px;
+    }
+
+    .pitch.grid-pitch {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-content: start;
+      gap: 14px;
+      padding: 16px;
+      min-height: 500px;
+    }
+
+    .pitch.grid-pitch::before,
+    .pitch.grid-pitch::after {
+      display: none;
+    }
+
+    .round-notice {
+      grid-column: 1 / -1;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(0, 0, 0, 0.28);
+      border-radius: 18px;
+      padding: 14px;
+      line-height: 1.4;
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .choice-card {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 138px;
+      min-height: 154px;
+      border: 2px solid rgba(255, 255, 255, 0.42);
+      color: var(--text);
+      background: rgba(5, 13, 9, 0.72);
+      border-radius: 22px;
+      padding: 10px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
+      z-index: 2;
+      text-align: center;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+      touch-action: manipulation;
+    }
+
+    .choice-card:hover {
+      transform: translate(-50%, -50%) scale(1.045);
+      border-color: var(--accent);
+    }
+
+    .choice-card.grid-card {
+      position: relative;
+      left: auto;
+      top: auto;
+      transform: none;
+      width: 100%;
+      min-height: 170px;
+    }
+
+    .choice-card.grid-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .choice-card.correct {
+      border-color: var(--good);
+      background: rgba(25, 125, 73, 0.82);
+    }
+
+    .choice-card.wrong {
+      border-color: var(--danger);
+      background: rgba(134, 28, 28, 0.82);
+    }
+
+    .choice-card.reveal {
+      box-shadow: 0 0 0 5px rgba(143, 255, 193, 0.34), 0 18px 36px rgba(0, 0, 0, 0.28);
+    }
+
+    .choice-card:disabled {
+      cursor: default;
+    }
+
+    .choice-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .key-hint,
+    .cue-pill {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 950;
+      letter-spacing: 0.03em;
+    }
+
+    .key-hint {
+      width: 28px;
+      height: 28px;
+      color: #05120c;
+      background: var(--accent);
+    }
+
+    .cue-pill {
+      min-height: 26px;
+      padding: 5px 8px;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      text-transform: uppercase;
+    }
+
+    .choice-visual {
+      --kit: #d55244;
+      width: 68px;
+      height: 68px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 999px;
+      margin: 2px auto 8px;
+      border: 4px solid rgba(255, 255, 255, 0.88);
+      color: #fff;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset -9px -9px 0 rgba(0, 0, 0, 0.18);
+    }
+
+    .choice-visual.kit {
+      width: 82px;
+      height: 72px;
+      border-radius: 18px 18px 28px 28px;
+      clip-path: polygon(20% 0, 38% 0, 50% 13%, 62% 0, 80% 0, 100% 22%, 86% 40%, 78% 28%, 78% 100%, 22% 100%, 22% 28%, 14% 40%, 0 22%);
+    }
+
+    .choice-visual.cone {
+      border-radius: 14px;
+      width: 76px;
+      height: 68px;
+      clip-path: polygon(50% 0, 88% 100%, 12% 100%);
+    }
+
+    .shape-circle {
+      clip-path: none;
+      border-radius: 999px;
+    }
+
+    .shape-square {
+      clip-path: none;
+      border-radius: 14px;
+    }
+
+    .shape-diamond {
+      clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+      border-radius: 8px;
+    }
+
+    .shape-triangle {
+      clip-path: polygon(50% 0, 90% 100%, 10% 100%);
+    }
+
+    .visual-number {
+      font-size: 1.55rem;
+      font-weight: 1000;
+      z-index: 2;
+    }
+
+    .visual-badge {
+      position: absolute;
+      right: 5px;
+      bottom: 3px;
+      font-size: 1rem;
+      z-index: 2;
+      background: rgba(0, 0, 0, 0.42);
+      border-radius: 999px;
+      min-width: 22px;
+      min-height: 22px;
+      display: grid;
+      place-items: center;
+    }
+
+    .choice-title {
+      display: block;
+      font-weight: 1000;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 5px;
+    }
+
+    .choice-sub {
+      display: block;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.25;
+      font-weight: 750;
+    }
+
+    .decision-icon {
+      font-size: 2rem;
+      display: block;
+      margin: 8px 0;
+    }
+
+    .c-red { --kit: #c64b3e; }
+    .c-green { --kit: #4f8d4d; }
+    .c-brown { --kit: #8b6540; }
+    .c-orange { --kit: #d17832; }
+    .c-blue { --kit: #3d6ed1; }
+    .c-purple { --kit: #7950b5; }
+    .c-yellow { --kit: #e4d648; color: #08130f; text-shadow: none; }
+    .c-grey { --kit: #8f9992; }
+    .c-dark { --kit: #151816; }
+    .c-white { --kit: #f2f2e8; color: #06100c; text-shadow: none; }
+
+    .pattern-solid {
+      background: var(--kit);
+    }
+
+    .pattern-stripes {
+      background:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.86) 0 7px, transparent 7px 14px),
+        var(--kit);
+    }
+
+    .pattern-hoops {
+      background:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.82) 0 8px, transparent 8px 17px),
+        var(--kit);
+    }
+
+    .pattern-dots {
+      background:
+        radial-gradient(circle at 13px 13px, rgba(255, 255, 255, 0.9) 0 4px, transparent 5px),
+        radial-gradient(circle at 36px 35px, rgba(255, 255, 255, 0.9) 0 4px, transparent 5px),
+        var(--kit);
+      background-size: 46px 46px;
+    }
+
+    .pattern-checks {
+      background:
+        conic-gradient(from 90deg, rgba(255, 255, 255, 0.88) 0 25%, transparent 0 50%, rgba(255, 255, 255, 0.88) 0 75%, transparent 0),
+        var(--kit);
+      background-size: 24px 24px;
+    }
+
+    .pattern-diagonal {
+      background:
+        linear-gradient(135deg, transparent 0 44%, rgba(255, 255, 255, 0.9) 45% 58%, transparent 59%),
+        var(--kit);
+    }
+
+    .pattern-cross {
+      background:
+        linear-gradient(90deg, transparent 0 42%, rgba(255, 255, 255, 0.88) 43% 57%, transparent 58%),
+        linear-gradient(0deg, transparent 0 42%, rgba(255, 255, 255, 0.88) 43% 57%, transparent 58%),
+        var(--kit);
+    }
+
+    .sim-rg .choice-visual {
+      filter: sepia(0.28) saturate(0.58) hue-rotate(42deg) contrast(0.96);
+    }
+
+    .sim-bp .choice-visual {
+      filter: saturate(0.58) hue-rotate(22deg) contrast(0.94);
+    }
+
+    .sim-ogb .choice-visual {
+      filter: sepia(0.42) saturate(0.48) contrast(0.9);
+    }
+
+    .sim-low .choice-visual {
+      filter: grayscale(0.42) contrast(0.62) brightness(0.9);
+    }
+
+    .sim-blur .choice-visual {
+      filter: blur(1.2px) saturate(0.66) contrast(0.85);
+    }
+
+    .sim-glare::after {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      pointer-events: none;
+      z-index: 4;
+      background: linear-gradient(115deg, transparent 0 24%, rgba(255, 255, 255, 0.38) 35%, transparent 52%);
+      mix-blend-mode: screen;
+    }
+
+    body.safe-mode .choice-visual {
+      filter: none !important;
+      border-color: #fff;
+    }
+
+    body.safe-mode .c-red,
+    body.safe-mode .c-green,
+    body.safe-mode .c-brown,
+    body.safe-mode .c-orange,
+    body.safe-mode .c-blue,
+    body.safe-mode .c-purple {
+      --kit: #1a1a1a;
+    }
+
+    body.safe-mode .c-yellow,
+    body.safe-mode .c-white,
+    body.safe-mode .c-grey {
+      --kit: #f3f3f3;
+      color: #000;
+      text-shadow: none;
+    }
+
+    .side-stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .feedback {
+      border-radius: 24px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.22);
+      min-height: 154px;
+    }
+
+    .feedback h3,
+    .info-block h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .feedback p,
+    .info-block p,
+    .info-block li {
+      color: var(--muted);
+      line-height: 1.42;
+    }
+
+    .feedback p,
+    .info-block p {
+      margin: 0;
+    }
+
+    .feedback.good {
+      border-color: rgba(143, 255, 193, 0.55);
+      background: rgba(24, 95, 58, 0.34);
+    }
+
+    .feedback.bad {
+      border-color: rgba(255, 133, 125, 0.58);
+      background: rgba(111, 28, 28, 0.34);
+    }
+
+    .info-block {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.065);
+      border-radius: 22px;
+      padding: 16px;
+    }
+
+    .info-block ul {
+      margin: 0;
+      padding-left: 19px;
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .tip-card {
+      box-shadow: none;
+      padding: 18px;
+    }
+
+    .tip-card h3 {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: 1.05rem;
+    }
+
+    .tip-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .disclaimer {
+      margin-top: 18px;
+      box-shadow: none;
+      padding: 16px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      margin-top: 26px;
+      padding: 16px;
+    }
+
+    .final-card {
+      grid-column: 1 / -1;
+      width: min(760px, 100%);
+      margin: auto;
+      align-self: center;
+      justify-self: center;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(0, 0, 0, 0.38);
+      border-radius: 28px;
+      padding: clamp(20px, 4vw, 36px);
+      text-align: center;
+      z-index: 5;
+    }
+
+    .final-card h2 {
+      margin: 0 0 8px;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      letter-spacing: -0.06em;
+    }
+
+    .final-card p {
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .final-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .final-mini {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .final-mini span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .final-mini strong {
+      display: block;
+      font-size: 1.45rem;
+      margin-top: 4px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .game-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .controls {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .side-stack {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .tips-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .page {
+        width: min(100% - 18px, 1180px);
+        padding-top: 10px;
+      }
+
+      .controls,
+      .stats,
+      .side-stack,
+      .final-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .pitch {
+        min-height: 560px;
+        border-radius: 22px;
+      }
+
+      .pitch.grid-pitch {
+        grid-template-columns: 1fr;
+      }
+
+      .choice-card {
+        width: 112px;
+        min-height: 142px;
+        padding: 8px;
+      }
+
+      .choice-visual {
+        width: 58px;
+        height: 58px;
+      }
+
+      .choice-visual.kit,
+      .choice-visual.cone {
+        width: 66px;
+        height: 60px;
+      }
+
+      .choice-title {
+        font-size: 0.88rem;
+      }
+
+      .choice-sub {
+        font-size: 0.76rem;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .controls,
+      .stats,
+      .side-stack,
+      .final-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-main,
+      .hero-side,
+      .panel {
+        border-radius: 18px;
+      }
+
+      .choice-card {
+        width: 102px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header class="hero">
+      <section class="hero-main" aria-labelledby="page-title">
+        <span class="kicker">Colour Blind Football Games</span>
+        <h1 id="page-title">Train the scan. Beat the colour clash.</h1>
+        <p class="hero-message">
+          A fast football decision game for players, coaches and parents. Practise spotting numbers, patterns,
+          contrast, position, shape and space when colour information becomes confusing.
+        </p>
+        <div class="campaign-line">
+          “Colour can lie. Patterns, contrast and clear information help players make better decisions.”
+        </div>
+      </section>
+
+      <aside class="hero-side" aria-label="Campaign connection">
+        <div class="mini-ball" aria-hidden="true"></div>
+        <strong>Supports the awareness mission of<br />Colour Blindness in Football</strong>
+        <p>The Hidden Struggle of Players, Parents and Coaches — and What to Do About It<br />Author: Cornelius Aurelius</p>
+      </aside>
+    </header>
+
+    <section class="controls" aria-label="Game settings">
+      <div class="control-card">
+        <label for="modeSelect">Game Mode</label>
+        <select id="modeSelect">
+          <option value="pass">Pass To Your Teammate</option>
+          <option value="clash">Avoid The Colour Clash</option>
+          <option value="open">Find The Open Player</option>
+          <option value="cone">Cone Command Chaos</option>
+          <option value="match">Match Day Mistake</option>
+        </select>
+      </div>
+
+      <div class="control-card">
+        <label for="difficultySelect">Difficulty</label>
+        <select id="difficultySelect">
+          <option value="easy">Easy Scan</option>
+          <option value="standard" selected>Match Speed</option>
+          <option value="academy">Academy Pressure</option>
+        </select>
+      </div>
+
+      <div class="control-card">
+        <label for="paletteSelect">Confusion Theme</label>
+        <select id="paletteSelect">
+          <option value="rg">Red / Green Confusion</option>
+          <option value="bp">Blue / Purple Confusion</option>
+          <option value="ogb">Orange / Green / Brown</option>
+          <option value="low">Low Contrast Kits</option>
+          <option value="glare">Bright Light / Glare</option>
+          <option value="blur">Blurred Visual Pressure</option>
+        </select>
+      </div>
+
+      <div class="control-card">
+        <label for="safeMode">Colour-Safe Mode</label>
+        <div class="toggle-wrap">
+          <input id="safeMode" type="checkbox" />
+          <span>High contrast + patterns</span>
+        </div>
+      </div>
+    </section>
+
+    <main class="game-layout">
+      <section class="panel" aria-label="Main game">
+        <div class="game-top">
+          <div class="mode-copy">
+            <h2 id="modeTitle">Pass To Your Teammate</h2>
+            <p id="modeDescription">Choose the correct teammate under pressure. The shirt colour may trick you, so scan number, pattern, badge and position.</p>
+          </div>
+          <div class="actions">
+            <button class="btn" id="startBtn" type="button">Start Game</button>
+            <button class="btn secondary" id="restartBtn" type="button">Restart</button>
+          </div>
+        </div>
+
+        <div class="stats" aria-label="Scoreboard">
+          <div class="stat">
+            <span>Score</span>
+            <strong id="scoreText">0</strong>
+          </div>
+          <div class="stat">
+            <span>Round</span>
+            <strong id="roundText">0/10</strong>
+          </div>
+          <div class="stat">
+            <span>Timer</span>
+            <strong id="timerText">0.0</strong>
+          </div>
+          <div class="stat">
+            <span>Streak</span>
+            <strong id="streakText">0</strong>
+          </div>
+          <div class="stat">
+            <span>Mistakes</span>
+            <strong id="mistakesText">0</strong>
+          </div>
+        </div>
+
+        <div class="timer-wrap" aria-hidden="true">
+          <div class="timer-bar" id="timerBar"></div>
+        </div>
+
+        <div class="objective">
+          <strong>Current instruction</strong>
+          <p id="objectiveText">Press Start Game. Use number keys 1–9 or tap/click the answer.</p>
+        </div>
+
+        <div class="pitch sim-rg" id="pitch" aria-label="Football pitch game area">
+          <div class="final-card">
+            <h2>Ready?</h2>
+            <p>
+              First lesson: do not trust colour alone. Scan the number, pattern, shape, label, position and space.
+              Then make the football decision.
+            </p>
+            <button class="btn" type="button" id="pitchStartBtn">Play First Round</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side-stack">
+        <section class="feedback" id="feedbackPanel" aria-live="polite">
+          <h3>Coach Feedback</h3>
+          <p>Make a decision, then the game will explain what that decision could mean in a real football moment.</p>
+        </section>
+
+        <section class="info-block">
+          <h3>Awareness after each round</h3>
+          <p id="awarenessText">
+            Colour confusion can make a good player look slow, careless or distracted. Clear secondary cues protect confidence and decision speed.
+          </p>
+        </section>
+
+        <section class="info-block">
+          <h3>What this teaches</h3>
+          <ul>
+            <li>Scan before you act.</li>
+            <li>Use pattern, number, shape and space.</li>
+            <li>Choose the safest football decision under pressure.</li>
+            <li>Do not judge a player until the visual information is clear.</li>
+          </ul>
+        </section>
+
+        <section class="info-block">
+          <h3>High Score</h3>
+          <p id="highScoreText">No high score yet.</p>
+        </section>
+      </aside>
+    </main>
+
+    <section class="tips-grid" aria-label="Tips">
+      <article class="tip-card">
+        <h3>Coach Tips</h3>
+        <p>
+          Use patterned bibs, numbered groups, clear verbal labels and high-contrast equipment. Check kit clashes before blaming decision speed.
+        </p>
+      </article>
+
+      <article class="tip-card">
+        <h3>Parent Tips</h3>
+        <p>
+          A child may not be careless. They may be working harder to decode shirts, cones, bibs or instructions that others understand instantly.
+        </p>
+      </article>
+
+      <article class="tip-card">
+        <h3>Player Tips</h3>
+        <p>
+          Stay calm. Look for number, shape, pattern, position, movement and space. The best players scan more than one cue.
+        </p>
+      </article>
+    </section>
+
+    <section class="disclaimer">
+      <strong>Disclaimer:</strong>
+      This game is for awareness and training support only. It is not a medical test. If colour vision or eyesight is a concern,
+      speak to a qualified eye-care professional.
+    </section>
+
+    <footer>
+      Created for Colour Blindness in Football awareness — Cornelius Aurelius
+    </footer>
+  </div>
+
+  <script>
+    const modeInfo = {
+      pass: {
+        title: "Pass To Your Teammate",
+        description: "Choose the correct teammate under pressure. The shirt colour may trick you, so scan number, pattern, badge and position.",
+        teach: "A pass can fail when players rely on shirt colour alone. Better cue: number + pattern + position."
+      },
+      clash: {
+        title: "Avoid The Colour Clash",
+        description: "Spot the dangerous kit clash and choose the safest shirt, bib or goalkeeper option using contrast, pattern and label.",
+        teach: "Kit choices can decide whether players see teammates quickly or hesitate at match speed."
+      },
+      open: {
+        title: "Find The Open Player",
+        description: "Scan the mini-pitch and choose the safest open teammate. Space and pressure matter more than shirt hue.",
+        teach: "The safest pass is not always the brightest colour. Scan body position, space and pressure."
+      },
+      cone: {
+        title: "Cone Command Chaos",
+        description: "Follow coaching commands based on pattern, shape, label and position instead of colour-only instructions.",
+        teach: "Colour-only cone commands can exclude players. Shape, pattern and label make drills clearer."
+      },
+      match: {
+        title: "Match Day Mistake",
+        description: "Solve short football pressure moments where colour confusion could cause wrong passes, lost confidence or unfair criticism.",
+        teach: "A colour-blindness mistake is not laziness. The information may not be clear enough."
+      }
+    };
+
+    const difficultySettings = {
+      easy: { label: "Easy Scan", rounds: 8, time: 8.5, choices: 4, multiplier: 1 },
+      standard: { label: "Match Speed", rounds: 10, time: 6.5, choices: 5, multiplier: 1.25 },
+      academy: { label: "Academy Pressure", rounds: 12, time: 4.9, choices: 6, multiplier: 1.55 }
+    };
+
+    const paletteLabels = {
+      rg: "red / green confusion",
+      bp: "blue / purple confusion",
+      ogb: "orange / green / brown confusion",
+      low: "low contrast kits",
+      glare: "bright light and glare",
+      blur: "blurred visual pressure"
+    };
+
+    const patterns = [
+      { id: "stripes", name: "STRIPES" },
+      { id: "hoops", name: "HOOPS" },
+      { id: "dots", name: "DOTS" },
+      { id: "checks", name: "CHECKS" },
+      { id: "diagonal", name: "DIAGONAL" },
+      { id: "cross", name: "CROSS" },
+      { id: "solid", name: "SOLID" }
+    ];
+
+    const colours = ["c-red", "c-green", "c-brown", "c-orange", "c-blue", "c-purple", "c-yellow", "c-grey", "c-dark", "c-white"];
+    const confusingColours = ["c-red", "c-green", "c-brown", "c-orange"];
+    const numbers = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 18, 21, 23];
+    const badges = ["▲", "●", "◆", "★", "⬟", "✚", "■", "⬢"];
+    const shapes = ["circle", "square", "diamond", "triangle"];
+
+    const positions = [
+      { x: 18, y: 20 }, { x: 39, y: 18 }, { x: 62, y: 22 }, { x: 82, y: 26 },
+      { x: 24, y: 49 }, { x: 50, y: 48 }, { x: 76, y: 52 },
+      { x: 15, y: 78 }, { x: 39, y: 76 }, { x: 62, y: 78 }, { x: 84, y: 76 }
+    ];
+
+    const state = {
+      started: false,
+      final: false,
+      answered: false,
+      mode: "pass",
+      difficulty: "standard",
+      round: 0,
+      maxRounds: 10,
+      score: 0,
+      streak: 0,
+      mistakes: 0,
+      correct: 0,
+      timeLeft: 0,
+      roundTime: 0,
+      timerId: null,
+      nextTimeout: null,
+      scenario: null
+    };
+
+    const els = {
+      modeSelect: document.getElementById("modeSelect"),
+      difficultySelect: document.getElementById("difficultySelect"),
+      paletteSelect: document.getElementById("paletteSelect"),
+      safeMode: document.getElementById("safeMode"),
+      startBtn: document.getElementById("startBtn"),
+      restartBtn: document.getElementById("restartBtn"),
+      pitchStartBtn: document.getElementById("pitchStartBtn"),
+      modeTitle: document.getElementById("modeTitle"),
+      modeDescription: document.getElementById("modeDescription"),
+      scoreText: document.getElementById("scoreText"),
+      roundText: document.getElementById("roundText"),
+      timerText: document.getElementById("timerText"),
+      streakText: document.getElementById("streakText"),
+      mistakesText: document.getElementById("mistakesText"),
+      timerBar: document.getElementById("timerBar"),
+      objectiveText: document.getElementById("objectiveText"),
+      pitch: document.getElementById("pitch"),
+      feedbackPanel: document.getElementById("feedbackPanel"),
+      awarenessText: document.getElementById("awarenessText"),
+      highScoreText: document.getElementById("highScoreText")
+    };
+
+    function pick(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function shuffle(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    function clamp(num, min, max) {
+      return Math.max(min, Math.min(max, num));
+    }
+
+    function highScoreKey() {
+      const mode = state.started ? state.mode : els.modeSelect.value;
+      const diff = state.started ? state.difficulty : els.difficultySelect.value;
+      return "cbfg_highscore_" + mode + "_" + diff;
+    }
+
+    function getSettings() {
+      return difficultySettings[state.difficulty] || difficultySettings[els.difficultySelect.value];
+    }
+
+    function getChoiceCount() {
+      const settings = getSettings();
+      const pressureIncrease = Math.floor(Math.max(0, state.round - 1) / 4);
+      return clamp(settings.choices + pressureIncrease, 4, 8);
+    }
+
+    function getRoundTime() {
+      const settings = getSettings();
+      const pressureDrop = Math.floor(Math.max(0, state.round - 1) / 3) * 0.45;
+      return clamp(settings.time - pressureDrop, 3.2, 9.5);
+    }
+
+    function updateModeCopy() {
+      const mode = modeInfo[els.modeSelect.value];
+      els.modeTitle.textContent = mode.title;
+      els.modeDescription.textContent = mode.description;
+    }
+
+    function applyPalette() {
+      els.pitch.classList.remove("sim-rg", "sim-bp", "sim-ogb", "sim-low", "sim-glare", "sim-blur");
+      if (!els.safeMode.checked) {
+        els.pitch.classList.add("sim-" + els.paletteSelect.value);
+      }
+      document.body.classList.toggle("safe-mode", els.safeMode.checked);
+    }
+
+    function updateHighScoreText() {
+      const saved = Number(localStorage.getItem(highScoreKey()) || 0);
+      const mode = modeInfo[state.started ? state.mode : els.modeSelect.value].title;
+      const diff = difficultySettings[state.started ? state.difficulty : els.difficultySelect.value].label;
+      els.highScoreText.textContent = saved > 0
+        ? `${saved} points — ${mode}, ${diff}.`
+        : `No high score yet for ${mode}, ${diff}.`;
+    }
+
+    function resetStats() {
+      state.started = false;
+      state.final = false;
+      state.answered = false;
+      state.round = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.mistakes = 0;
+      state.correct = 0;
+      state.timeLeft = 0;
+      state.roundTime = 0;
+      state.scenario = null;
+      clearInterval(state.timerId);
+      clearTimeout(state.nextTimeout);
+      updateStats();
+    }
+
+    function updateStats() {
+      els.scoreText.textContent = state.score;
+      els.roundText.textContent = `${state.round}/${state.maxRounds || difficultySettings[els.difficultySelect.value].rounds}`;
+      els.timerText.textContent = state.timeLeft.toFixed(1);
+      els.streakText.textContent = state.streak;
+      els.mistakesText.textContent = state.mistakes;
+      const percent = state.roundTime ? (state.timeLeft / state.roundTime) * 100 : 100;
+      els.timerBar.style.width = clamp(percent, 0, 100) + "%";
+    }
+
+    function showIntro() {
+      els.pitch.classList.remove("grid-pitch");
+      els.pitch.innerHTML = `
+        <div class="final-card">
+          <h2>Ready?</h2>
+          <p>
+            First lesson: do not trust colour alone. Scan the number, pattern, shape, label, position and space.
+            Then make the football decision.
+          </p>
+          <button class="btn" type="button" id="pitchStartBtn2">Play First Round</button>
+        </div>
+      `;
+      document.getElementById("pitchStartBtn2").addEventListener("click", startGame);
+      els.objectiveText.textContent = "Press Start Game. Use number keys 1–9 or tap/click the answer.";
+      setFeedback("Coach Feedback", "Make a decision, then the game will explain what that decision could mean in a real football moment.", "");
+      els.awarenessText.textContent = "Colour confusion can make a good player look slow, careless or distracted. Clear secondary cues protect confidence and decision speed.";
+    }
+
+    function startGame() {
+      resetStats();
+      state.started = true;
+      state.mode = els.modeSelect.value;
+      state.difficulty = els.difficultySelect.value;
+      state.maxRounds = difficultySettings[state.difficulty].rounds;
+      updateModeCopy();
+      updateHighScoreText();
+      nextRound();
+    }
+
+    function restartGame() {
+      startGame();
+    }
+
+    function nextRound() {
+      clearInterval(state.timerId);
+      clearTimeout(state.nextTimeout);
+
+      if (state.round >= state.maxRounds) {
+        finishGame();
+        return;
+      }
+
+      state.round += 1;
+      state.answered = false;
+      state.roundTime = getRoundTime();
+      state.timeLeft = state.roundTime;
+      state.scenario = createScenario(state.mode);
+      renderScenario(state.scenario);
+      updateStats();
+      startTimer();
+    }
+
+    function startTimer() {
+      clearInterval(state.timerId);
+      state.timerId = setInterval(() => {
+        if (state.answered || state.final) return;
+        state.timeLeft = Math.max(0, state.timeLeft - 0.1);
+        updateStats();
+
+        if (state.timeLeft <= 0) {
+          answerChoice(-1, true);
+        }
+      }, 100);
+    }
+
+    function setFeedback(title, message, type) {
+      els.feedbackPanel.classList.remove("good", "bad");
+      if (type) els.feedbackPanel.classList.add(type);
+      els.feedbackPanel.innerHTML = `<h3>${title}</h3><p>${message}</p>`;
+    }
+
+    function createScenario(mode) {
+      if (mode === "clash") return makeClashScenario();
+      if (mode === "open") return makeOpenScenario();
+      if (mode === "cone") return makeConeScenario();
+      if (mode === "match") return makeMatchScenario();
+      return makePassScenario();
+    }
+
+    function assignPositions(choices) {
+      const chosenPositions = shuffle(positions).slice(0, choices.length);
+      return choices.map((choice, index) => ({
+        ...choice,
+        x: chosenPositions[index].x,
+        y: chosenPositions[index].y
+      }));
+    }
+
+    function makePassScenario() {
+      const count = getChoiceCount();
+      const targetPattern = pick(patterns);
+      const targetNumber = pick(numbers);
+      const targetBadge = pick(badges);
+      const sharedColour = pick(confusingColours);
+
+      const choices = [{
+        type: "player",
+        title: `TEAM #${targetNumber}`,
+        sub: `${targetPattern.name} shirt • ${targetBadge} badge • open lane`,
+        cue: targetPattern.name,
+        number: targetNumber,
+        badge: targetBadge,
+        pattern: targetPattern.id,
+        colour: sharedColour,
+        correct: true,
+        good: `Great scan. You used number #${targetNumber}, ${targetPattern.name.toLowerCase()} pattern and the ${targetBadge} badge instead of trusting colour.`,
+        bad: `That was a colour-only decision. In a real match, this could become a wrong pass. Better cue: #${targetNumber}, ${targetPattern.name.toLowerCase()} pattern and ${targetBadge} badge.`
+      }];
+
+      choices.push({
+        type: "player",
+        title: `OPP #${targetNumber}`,
+        sub: `${pick(patterns.filter(p => p.id !== targetPattern.id)).name} shirt • same confusing colour`,
+        cue: "TRAP",
+        number: targetNumber,
+        badge: pick(badges.filter(b => b !== targetBadge)),
+        pattern: pick(patterns.filter(p => p.id !== targetPattern.id)).id,
+        colour: sharedColour,
+        correct: false
+      });
+
+      while (choices.length < count) {
+        const pattern = pick(patterns);
+        const num = pick(numbers.filter(n => n !== targetNumber));
+        const badge = pick(badges);
+        choices.push({
+          type: "player",
+          title: `${Math.random() > 0.45 ? "TEAM" : "OPP"} #${num}`,
+          sub: `${pattern.name} shirt • ${badge} badge • scan again`,
+          cue: pattern.name,
+          number: num,
+          badge,
+          pattern: pattern.id,
+          colour: pick(colours),
+          correct: false
+        });
+      }
+
+      const shuffledChoices = assignPositions(shuffle(choices));
+
+      return {
+        layout: "pitch",
+        prompt: `Quick pass: choose your teammate #${targetNumber} with ${targetPattern.name} and the ${targetBadge} badge. Colour may lie.`,
+        choices: shuffledChoices,
+        awareness: "In real football, a teammate and opponent can look too similar. Number, pattern, badge and position give the player extra information.",
+        timeout: `Time ran out. This is why unclear kit information can make a player look slow even when they understand football.`
+      };
+    }
+
+    function makeOpenScenario() {
+      const count = getChoiceCount();
+      const openNumber = pick(numbers);
+      const openPattern = pick(patterns);
+      const openBadge = pick(badges);
+
+      const choices = [{
+        type: "player",
+        title: `TEAM #${openNumber}`,
+        sub: `OPEN SPACE → clear passing lane • ${openPattern.name}`,
+        cue: "OPEN",
+        number: openNumber,
+        badge: openBadge,
+        pattern: openPattern.id,
+        colour: pick(confusingColours),
+        correct: true,
+        good: "Great scan. You chose space and a clear passing lane, not just the brightest shirt.",
+        bad: "Wrong cue. In a match, the safest pass is about space, pressure and position — not colour alone."
+      }];
+
+      const pressureLabels = ["MARKED ×", "BLOCKED LANE", "OPPONENT TRAP", "CLOSED BODY", "NO SPACE", "PASS SHADOW"];
+      while (choices.length < count) {
+        const pattern = pick(patterns);
+        const num = pick(numbers.filter(n => n !== openNumber));
+        choices.push({
+          type: "player",
+          title: `${Math.random() > 0.35 ? "TEAM" : "OPP"} #${num}`,
+          sub: `${pick(pressureLabels)} • ${pattern.name} • scan before passing`,
+          cue: "PRESSURE",
+          number: num,
+          badge: pick(badges),
+          pattern: pattern.id,
+          colour: pick(colours),
+          correct: false
+        });
+      }
+
+      return {
+        layout: "pitch",
+        prompt: "Find the open player: choose the teammate with OPEN SPACE and a clear arrow lane. Use space, label and position.",
+        choices: assignPositions(shuffle(choices)),
+        awareness: "Colour-blind players may need extra cue time. Clear space labels, body shape and teammate calls can speed up the decision.",
+        timeout: "Time ran out. Under pressure, confusing colours can slow scanning. Coaches can help by using clearer patterns and communication."
+      };
+    }
+
+    function makeConeScenario() {
+      const count = getChoiceCount() + 1;
+      const targetPattern = pick(patterns.filter(p => p.id !== "solid"));
+      const targetShape = pick(shapes);
+      const targetLabel = String.fromCharCode(65 + Math.floor(Math.random() * 6));
+      const targetNumber = Math.floor(Math.random() * 6) + 1;
+
+      const choices = [{
+        type: "cone",
+        title: `CONE ${targetNumber}${targetLabel}`,
+        sub: `${targetShape.toUpperCase()} • ${targetPattern.name} • correct gate`,
+        cue: targetShape.toUpperCase(),
+        number: targetNumber,
+        badge: targetLabel,
+        shape: targetShape,
+        pattern: targetPattern.id,
+        colour: pick(confusingColours),
+        correct: true,
+        good: `Great scan. You followed shape, label ${targetLabel}, number ${targetNumber} and ${targetPattern.name.toLowerCase()} pattern.`,
+        bad: "That was a colour-only drill mistake. Better coaching cue: shape, label, number, position and pattern."
+      }];
+
+      while (choices.length < count) {
+        const pattern = pick(patterns);
+        const shape = pick(shapes);
+        const label = String.fromCharCode(65 + Math.floor(Math.random() * 6));
+        const num = Math.floor(Math.random() * 6) + 1;
+        const exactClash = pattern.id === targetPattern.id && shape === targetShape && label === targetLabel && num === targetNumber;
+        if (exactClash) continue;
+
+        choices.push({
+          type: "cone",
+          title: `CONE ${num}${label}`,
+          sub: `${shape.toUpperCase()} • ${pattern.name} • check command`,
+          cue: shape.toUpperCase(),
+          number: num,
+          badge: label,
+          shape,
+          pattern: pattern.id,
+          colour: pick(colours),
+          correct: false
+        });
+      }
+
+      return {
+        layout: "pitch",
+        prompt: `Coach command: run to the ${targetShape.toUpperCase()} cone labelled ${targetNumber}${targetLabel} with ${targetPattern.name}. Do not use colour alone.`,
+        choices: assignPositions(shuffle(choices)),
+        awareness: "Colour-only cone commands can turn a simple drill into confusion. Labels, shapes and patterns make the session fairer and faster.",
+        timeout: "Time ran out. If the command only used colour, a player might get blamed for not listening when the real problem was unclear visual information."
+      };
+    }
+
+    function makeClashScenario() {
+      const cases = [
+        {
+          clash: "Your outfield shirt and the opponent shirt look too similar in red / green confusion.",
+          avoid: "Choose a high-contrast bib with a bold pattern and large number."
+        },
+        {
+          clash: "The goalkeeper shirt blends with both teams during bright light and glare.",
+          avoid: "Choose the goalkeeper option with the clearest contrast, label and pattern."
+        },
+        {
+          clash: "The referee shirt sits too close to one team’s bibs on a crowded pitch.",
+          avoid: "Choose a safer kit setup so players can separate referee, teammate and opponent."
+        },
+        {
+          clash: "Orange cones, green grass and brown mud become hard to separate.",
+          avoid: "Choose equipment with shape labels, pattern bands and brighter contrast."
+        }
+      ];
+
+      const scenario = pick(cases);
+
+      const correctPattern = pick(["stripes", "checks", "hoops", "cross"]);
+      const choices = [
+        {
+          type: "kit",
+          title: "SAFE OPTION",
+          sub: "High contrast • bold pattern • large label",
+          cue: "SAFE",
+          number: "12",
+          badge: "✓",
+          pattern: correctPattern,
+          colour: pick(["c-white", "c-yellow", "c-dark"]),
+          correct: true,
+          good: "Correct. You selected contrast plus pattern and label. This gives players more than one way to recognise the team.",
+          bad: "That choice still relies too much on colour. Safer kit choices need contrast, pattern, number and clear labels."
+        },
+        {
+          type: "kit",
+          title: "COLOUR ONLY",
+          sub: "Different hue • weak contrast • no pattern",
+          cue: "RISK",
+          number: "?",
+          badge: "!",
+          pattern: "solid",
+          colour: pick(confusingColours),
+          correct: false
+        },
+        {
+          type: "kit",
+          title: "LOW CONTRAST",
+          sub: "Similar brightness • hard at speed",
+          cue: "RISK",
+          number: "8",
+          badge: "×",
+          pattern: "solid",
+          colour: "c-grey",
+          correct: false
+        },
+        {
+          type: "kit",
+          title: "BUSY CLASH",
+          sub: "Pattern too close to opponent kit",
+          cue: "RISK",
+          number: "3",
+          badge: "!",
+          pattern: pick(["dots", "diagonal"]),
+          colour: pick(confusingColours),
+          correct: false
+        },
+        {
+          type: "kit",
+          title: "NO LABEL",
+          sub: "May look fine to some adults, unclear to others",
+          cue: "RISK",
+          number: "",
+          badge: "?",
+          pattern: "solid",
+          colour: pick(["c-red", "c-green", "c-brown"]),
+          correct: false
+        }
+      ];
+
+      return {
+        layout: "grid",
+        notice: `<strong>Kit check:</strong> ${scenario.clash}<br><strong>Task:</strong> ${scenario.avoid}`,
+        prompt: "Before kick-off: choose the safest kit, bib or equipment option. Look for contrast, pattern, number and label.",
+        choices: shuffle(choices).slice(0, getChoiceCount()),
+        awareness: "A kit clash can waste money, opportunity and confidence. A player may underperform at trials or tournaments because the information is harder to read.",
+        timeout: "Time ran out. In a real match, kit decisions must be made before pressure starts — not after the first costly mistake."
+      };
+    }
+
+    function makeMatchScenario() {
+      const scenarios = [
+        {
+          prompt: "Match day: two teams look similar. You receive the ball with one second to decide. What is the safest action?",
+          choices: [
+            { title: "Pass to the colour you expect", sub: "Fast, but colour-only and risky", icon: "🎯", correct: false },
+            { title: "Scan #10, stripes and left-side space", sub: "Uses number, pattern and position", icon: "👀", correct: true },
+            { title: "Panic-clear the ball", sub: "May waste possession", icon: "💥", correct: false },
+            { title: "Follow the loudest shout only", sub: "Voice can help, but scan first", icon: "🔊", correct: false }
+          ],
+          good: "Calm decision. You used number, pattern and space. That is how players adapt when colour information is unreliable.",
+          bad: "This is how a good player can be criticised unfairly. Better cue: scan number, pattern, movement and space."
+        },
+        {
+          prompt: "Parent view: your child keeps passing to the wrong bib in training. What is the best first thought?",
+          choices: [
+            { title: "They are not concentrating", sub: "This blames before checking the environment", icon: "⚠️", correct: false },
+            { title: "The bibs may be unclear", sub: "Check colour, contrast, pattern and eyesight", icon: "✅", correct: true },
+            { title: "They should run laps", sub: "Punishment does not fix visual information", icon: "🏃", correct: false },
+            { title: "Ignore it completely", sub: "The pattern may continue", icon: "❔", correct: false }
+          ],
+          good: "Strong parent awareness. The player may not be careless. The information may not be clear enough.",
+          bad: "That response could damage confidence. First check bibs, cones, kit clash, light, eyesight and colour vision."
+        },
+        {
+          prompt: "Coach view: the drill uses red cones and green cones on grass. A player keeps going to the wrong gate. What should the coach change?",
+          choices: [
+            { title: "Add shape labels and numbers", sub: "Square gate 1, striped cone 2, triangle gate 3", icon: "🔷", correct: true },
+            { title: "Repeat the colour louder", sub: "Louder colour is still colour-only", icon: "📣", correct: false },
+            { title: "Move the player down a group", sub: "May be unfair before fixing the drill", icon: "⬇️", correct: false },
+            { title: "Use more similar colours", sub: "Makes the drill harder to read", icon: "🌀", correct: false }
+          ],
+          good: "Excellent coaching. You changed the environment instead of blaming the player.",
+          bad: "Wrong fix. Better coaching cue: add shape, number, pattern, position and contrast."
+        },
+        {
+          prompt: "Trial pressure: a player has colour confusion, blurry vision and glare sensitivity. What protects performance best?",
+          choices: [
+            { title: "Clear kit contrast and eye-care check", sub: "Colour vision and eyesight both matter", icon: "👁️", correct: true },
+            { title: "Tell them to try harder", sub: "Effort cannot fix unclear information", icon: "😤", correct: false },
+            { title: "Hide the problem from everyone", sub: "Privacy matters, but support still matters", icon: "🤐", correct: false },
+            { title: "Only change the boots", sub: "Boots do not solve visual confusion", icon: "👟", correct: false }
+          ],
+          good: "Correct. Poor eyesight, glare and colour confusion can combine. Check them separately with a qualified eye-care professional.",
+          bad: "That misses the visual barrier. Performance may improve when colour clarity, eyesight and light conditions are addressed."
+        }
+      ];
+
+      const scene = pick(scenarios);
+      const choices = shuffle(scene.choices).map(choice => ({
+        type: "decision",
+        cue: choice.correct ? "BEST" : "RISK",
+        correct: choice.correct,
+        title: choice.title,
+        sub: choice.sub,
+        icon: choice.icon,
+        good: scene.good,
+        bad: scene.bad
+      }));
+
+      return {
+        layout: "grid",
+        prompt: scene.prompt,
+        choices,
+        awareness: "Mistakes should educate, not shame. In football, unclear visual information can cause wrong passes, tactical breakdowns and lost confidence.",
+        timeout: "Time ran out. This is why visual clarity matters before judging a child’s decision-making."
+      };
+    }
+
+    function renderScenario(scenario) {
+      applyPalette();
+      els.objectiveText.textContent = scenario.prompt;
+      els.awarenessText.textContent = scenario.awareness;
+      setFeedback("Round " + state.round, "Scan first. Use pattern, number, shape, label, position and space. Keyboard: press 1–9.", "");
+
+      els.pitch.classList.toggle("grid-pitch", scenario.layout === "grid");
+      els.pitch.innerHTML = "";
+
+      if (scenario.notice) {
+        const notice = document.createElement("div");
+        notice.className = "round-notice";
+        notice.innerHTML = scenario.notice;
+        els.pitch.appendChild(notice);
+      }
+
+      scenario.choices.forEach((choice, index) => {
+        els.pitch.appendChild(renderChoice(choice, index, scenario.layout === "grid"));
+      });
+
+      const firstButton = els.pitch.querySelector(".choice-card");
+      if (firstButton) firstButton.focus({ preventScroll: true });
+    }
+
+    function renderChoice(choice, index, grid) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `choice-card ${grid ? "grid-card" : ""}`;
+      btn.dataset.index = index;
+      btn.setAttribute("aria-label", `Choice ${index + 1}: ${choice.title}. ${choice.sub}`);
+      btn.addEventListener("click", () => answerChoice(index, false));
+
+      if (!grid) {
+        btn.style.left = choice.x + "%";
+        btn.style.top = choice.y + "%";
+      }
+
+      if (choice.type === "decision") {
+        btn.innerHTML = `
+          <div class="choice-top">
+            <span class="key-hint">${index + 1}</span>
+            <span class="cue-pill">${choice.cue}</span>
+          </div>
+          <span class="decision-icon" aria-hidden="true">${choice.icon}</span>
+          <span class="choice-title">${choice.title}</span>
+          <span class="choice-sub">${choice.sub}</span>
+        `;
+        return btn;
+      }
+
+      const visualType = choice.type === "kit" ? "kit" : choice.type === "cone" ? "cone shape-" + choice.shape : "player";
+      btn.innerHTML = `
+        <div class="choice-top">
+          <span class="key-hint">${index + 1}</span>
+          <span class="cue-pill">${choice.cue}</span>
+        </div>
+        <span class="choice-visual ${visualType} ${choice.colour} pattern-${choice.pattern}" aria-hidden="true">
+          <span class="visual-number">${choice.number}</span>
+          <span class="visual-badge">${choice.badge}</span>
+        </span>
+        <span class="choice-title">${choice.title}</span>
+        <span class="choice-sub">${choice.sub}</span>
+      `;
+      return btn;
+    }
+
+    function answerChoice(index, timedOut) {
+      if (!state.started || state.answered || state.final) return;
+
+      state.answered = true;
+      clearInterval(state.timerId);
+
+      const choice = state.scenario.choices[index];
+      const correct = !timedOut && choice && choice.correct;
+
+      if (correct) {
+        state.correct += 1;
+        const speedBonus = Math.round(state.timeLeft * 12);
+        const streakBonus = state.streak * 15;
+        const base = Math.round(100 * getSettings().multiplier);
+        const points = base + speedBonus + streakBonus;
+
+        state.score += points;
+        state.streak += 1;
+
+        setFeedback(
+          "Great scan +" + points,
+          choice.good || "Great scan. You used secondary cues instead of colour alone.",
+          "good"
+        );
+        els.awarenessText.textContent = modeInfo[state.mode].teach + " Correct choices build calm decision-making under pressure.";
+      } else {
+        state.mistakes += 1;
+        state.streak = 0;
+
+        const message = timedOut
+          ? state.scenario.timeout
+          : (choice && choice.bad) || "That was a risky cue. In real football, unclear colour information can become a wrong pass, hesitation or unfair criticism.";
+
+        setFeedback("Wrong cue", message, "bad");
+        els.awarenessText.textContent = "Mistakes should educate, not shame. Look for pattern, number, shape, label, position, movement and space before trusting colour.";
+      }
+
+      markAnswers(index, correct);
+      updateStats();
+
+      state.nextTimeout = setTimeout(nextRound, correct ? 1250 : 1850);
+    }
+
+    function markAnswers(selectedIndex) {
+      const buttons = [...els.pitch.querySelectorAll(".choice-card")];
+      buttons.forEach(btn => {
+        const index = Number(btn.dataset.index);
+        const choice = state.scenario.choices[index];
+        btn.disabled = true;
+
+        if (choice.correct) btn.classList.add("correct", "reveal");
+        if (index === selectedIndex && !choice.correct) btn.classList.add("wrong");
+      });
+    }
+
+    function finishGame() {
+      state.final = true;
+      state.started = false;
+      clearInterval(state.timerId);
+      clearTimeout(state.nextTimeout);
+
+      const accuracy = state.maxRounds ? Math.round((state.correct / state.maxRounds) * 100) : 0;
+      const rating = getRating(accuracy, state.score, state.mistakes);
+      const saved = Number(localStorage.getItem(highScoreKey()) || 0);
+      const isHigh = state.score > saved;
+      if (isHigh) localStorage.setItem(highScoreKey(), String(state.score));
+      updateHighScoreText();
+
+      els.pitch.classList.add("grid-pitch");
+      els.pitch.innerHTML = `
+        <div class="final-card">
+          <h2>${rating}</h2>
+          <p>
+            Final score: <strong>${state.score}</strong>. Accuracy: <strong>${accuracy}%</strong>.
+            ${isHigh ? "New high score." : "Keep training the scan."}
+          </p>
+
+          <div class="final-grid">
+            <div class="final-mini"><span>Correct</span><strong>${state.correct}</strong></div>
+            <div class="final-mini"><span>Mistakes</span><strong>${state.mistakes}</strong></div>
+            <div class="final-mini"><span>Rounds</span><strong>${state.maxRounds}</strong></div>
+            <div class="final-mini"><span>Best cue</span><strong>Scan</strong></div>
+          </div>
+
+          <p>
+            Awareness summary: colour can lie. Players make better football decisions when coaches and clubs add
+            clear patterns, numbers, labels, contrast, shapes and communication.
+          </p>
+
+          <button class="btn" type="button" id="playAgainBtn">Play Again</button>
+        </div>
+      `;
+
+      document.getElementById("playAgainBtn").addEventListener("click", startGame);
+      els.objectiveText.textContent = "Game complete. Play again and try to improve your scanning speed.";
+      setFeedback("Final whistle", "The goal is not perfect colour recognition. The goal is better football information: clearer cues, faster decisions, less unfair blame.", "good");
+      els.awarenessText.textContent = "A player may not be slow, careless or distracted. The game may not be visible enough yet.";
+      updateStats();
+    }
+
+    function getRating(accuracy, score, mistakes) {
+      if (accuracy >= 90 && mistakes <= 1) return "Elite Scanner";
+      if (accuracy >= 80) return "Pattern Playmaker";
+      if (accuracy >= 68) return "Calm Decision Maker";
+      if (accuracy >= 50) return "Needs More Secondary Cues";
+      return "Colour-Only Decision Maker";
+    }
+
+    els.startBtn.addEventListener("click", startGame);
+    els.restartBtn.addEventListener("click", restartGame);
+    els.pitchStartBtn.addEventListener("click", startGame);
+
+    els.modeSelect.addEventListener("change", () => {
+      updateModeCopy();
+      updateHighScoreText();
+      if (!state.started) {
+        state.maxRounds = difficultySettings[els.difficultySelect.value].rounds;
+        updateStats();
+      } else {
+        setFeedback("Setting changed", "Restart the game to use the new mode from round one.", "");
+      }
+    });
+
+    els.difficultySelect.addEventListener("change", () => {
+      updateHighScoreText();
+      if (!state.started) {
+        state.maxRounds = difficultySettings[els.difficultySelect.value].rounds;
+        updateStats();
+      } else {
+        setFeedback("Difficulty changed", "Restart the game to use the new difficulty from round one.", "");
+      }
+    });
+
+    els.paletteSelect.addEventListener("change", applyPalette);
+    els.safeMode.addEventListener("change", applyPalette);
+
+    document.addEventListener("keydown", (event) => {
+      const tag = document.activeElement && document.activeElement.tagName;
+      if (tag === "SELECT" || tag === "INPUT") return;
+
+      if (event.key.toLowerCase() === "r") {
+        restartGame();
+        return;
+      }
+
+      if (!state.started || state.answered) return;
+
+      const num = Number(event.key);
+      if (num >= 1 && num <= 9) {
+        const index = num - 1;
+        if (state.scenario && state.scenario.choices[index]) {
+          answerChoice(index, false);
+        }
+      }
+    });
+
+    updateModeCopy();
+    applyPalette();
+    state.maxRounds = difficultySettings[els.difficultySelect.value].rounds;
+    resetStats();
+    updateHighScoreText();
+    showIntro();
+  </script>
+</body>
+</html>
